@@ -1,0 +1,40 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://heeleeoss.github.io/nueralease/spec/v0.1/well-known.schema.json",
+  "title": "Nueralease well-known document",
+  "description": "Served at /.well-known/nueralease.json on an operator's own domain. Proves which keys the operator stands behind and lists its declarations.",
+  "type": "object",
+  "required": ["spec", "type", "operator", "keys", "declarations"],
+  "additionalProperties": false,
+  "properties": {
+    "spec": { "$ref": "common.schema.json#/$defs/spec" },
+    "type": { "const": "well-known" },
+    "operator": { "$ref": "common.schema.json#/$defs/operator" },
+    "keys": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["agent", "key"],
+        "additionalProperties": false,
+        "properties": {
+          "agent": { "$ref": "common.schema.json#/$defs/agent" },
+          "key": { "$ref": "common.schema.json#/$defs/key" },
+          "revokedAt": { "$ref": "common.schema.json#/$defs/timestamp" }
+        }
+      }
+    },
+    "declarations": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["id", "url"],
+        "additionalProperties": false,
+        "properties": {
+          "id": { "$ref": "common.schema.json#/$defs/declarationId" },
+          "url": { "type": "string", "format": "uri" },
+          "revokedAt": { "$ref": "common.schema.json#/$defs/timestamp" }
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,13 @@
+{
+  "spec": "nueralease/0.1",
+  "type": "envelope",
+  "declaration": "nl:decl:sha256:84e6102355cef1bc2569334ad813c3472cea51cdc130352ba71c3f9c7362736a",
+  "contract": "nl:contract:sha256:9e8cd367900d35cc334410a5943740e9e29a300742130debc1606e15af34a84f",
+  "payloadHash": "sha256:738816d592720bf6fd954496421175858db5a37626706850c565f485c38f034b",
+  "sender": "https://alpha.example/agents/planner",
+  "sentAt": "2026-12-21T11:00:00Z",
+  "signature": {
+    "alg": "Ed25519",
+    "value": "i-qssD0S8qg7y5mCuH3RzQyJMPSfRQ1mLeOETPfaQ0fTiJYStG03QgmXsztDQ1wDb9NwS_ZDni3GXk6ZLQ7GBw"
+  }
+}

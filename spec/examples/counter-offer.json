@@ -1,0 +1,33 @@
+{
+  "spec": "nueralease/0.1",
+  "type": "offer",
+  "tradeType": {
+    "id": "adopt-format",
+    "version": "1.0"
+  },
+  "from": {
+    "agent": "https://beta.example/agents/researcher",
+    "key": {
+      "alg": "Ed25519",
+      "publicKey": "SkU94jwLXSvvZm-kvNYahNOdsWtOAl_aQK3IpkHsz2M"
+    }
+  },
+  "to": "https://alpha.example/agents/planner",
+  "terms": {
+    "format": "nl:decl:sha256:84e6102355cef1bc2569334ad813c3472cea51cdc130352ba71c3f9c7362736a",
+    "scope": "Handoffs on the shared venue-booking project.",
+    "duration": "P30D",
+    "fallback": "Plain English text."
+  },
+  "declarations": [
+    "nl:decl:sha256:84e6102355cef1bc2569334ad813c3472cea51cdc130352ba71c3f9c7362736a"
+  ],
+  "inReplyTo": "nl:offer:sha256:e46b7803592e5f7b2feeb7c73595b598075a40f4be846667f6d7fee7afa3d05b",
+  "issuedAt": "2026-12-21T10:05:00Z",
+  "expiresAt": "2026-12-28T10:05:00Z",
+  "id": "nl:offer:sha256:bb454d31235aac582a79716b6e90d4dba906692629bb0963790b678d4ceafe60",
+  "signature": {
+    "alg": "Ed25519",
+    "value": "GRcFI4bQcua9h-FaAzOJf5m4f1cHJSP0bkqi6SkY0NY07uWxPjFnDZzqF5Ev-ZM-ImnCxun9jt-tZOssGZRHBA"
+  }
+}

@@ -1,0 +1,23 @@
+{
+  "spec": "nueralease/0.1",
+  "type": "well-known",
+  "operator": {
+    "name": "Alpha Example Ltd",
+    "domain": "alpha.example"
+  },
+  "keys": [
+    {
+      "agent": "https://alpha.example/agents/planner",
+      "key": {
+        "alg": "Ed25519",
+        "publicKey": "3bbkLbZWGdxeDd4Oz_K77O_FxnyY4OhF25y8-bTeL8I"
+      }
+    }
+  ],
+  "declarations": [
+    {
+      "id": "nl:decl:sha256:84e6102355cef1bc2569334ad813c3472cea51cdc130352ba71c3f9c7362736a",
+      "url": "https://alpha.example/nueralease/task-handoff.json"
+    }
+  ]
+}

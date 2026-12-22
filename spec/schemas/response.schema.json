@@ -1,0 +1,21 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://heeleeoss.github.io/nueralease/spec/v0.1/response.schema.json",
+  "title": "Nueralease response",
+  "description": "A signed acceptance or refusal of one offer.",
+  "type": "object",
+  "required": ["spec", "type", "id", "offer", "decision", "from", "issuedAt", "signature"],
+  "additionalProperties": false,
+  "properties": {
+    "spec": { "$ref": "common.schema.json#/$defs/spec" },
+    "type": { "const": "response" },
+    "id": { "$ref": "common.schema.json#/$defs/responseId" },
+    "offer": { "$ref": "common.schema.json#/$defs/offerId" },
+    "decision": { "enum": ["accept", "decline"] },
+    "reason": { "type": "string" },
+    "from": { "$ref": "common.schema.json#/$defs/party" },
+    "issuedAt": { "$ref": "common.schema.json#/$defs/timestamp" },
+    "ext": { "$ref": "common.schema.json#/$defs/ext" },
+    "signature": { "$ref": "common.schema.json#/$defs/signature" }
+  }
+}

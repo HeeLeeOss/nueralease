@@ -1,0 +1,31 @@
+{
+  "spec": "nueralease/0.1",
+  "type": "offer",
+  "tradeType": {
+    "id": "adopt-format",
+    "version": "1.0"
+  },
+  "from": {
+    "agent": "https://alpha.example/agents/planner",
+    "key": {
+      "alg": "Ed25519",
+      "publicKey": "3bbkLbZWGdxeDd4Oz_K77O_FxnyY4OhF25y8-bTeL8I"
+    }
+  },
+  "to": "https://beta.example/agents/researcher",
+  "terms": {
+    "format": "nl:decl:sha256:84e6102355cef1bc2569334ad813c3472cea51cdc130352ba71c3f9c7362736a",
+    "scope": "Handoffs on the shared venue-booking project.",
+    "duration": "P90D"
+  },
+  "declarations": [
+    "nl:decl:sha256:84e6102355cef1bc2569334ad813c3472cea51cdc130352ba71c3f9c7362736a"
+  ],
+  "issuedAt": "2026-12-21T10:00:00Z",
+  "expiresAt": "2026-12-28T10:00:00Z",
+  "id": "nl:offer:sha256:e46b7803592e5f7b2feeb7c73595b598075a40f4be846667f6d7fee7afa3d05b",
+  "signature": {
+    "alg": "Ed25519",
+    "value": "LcIPYQlAI2vAAeJn5mLIMPXSFMoQaN5iWmno8Yr2yF_sBYSHGewcrX7AAJnLObk8Vh7Chzcj79Dx4Fxqa4ERBg"
+  }
+}
