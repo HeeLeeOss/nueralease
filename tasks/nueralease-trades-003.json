@@ -1,0 +1,30 @@
+{
+  "id": "nueralease-trades-003",
+  "title": "The four approved trade types, with a test that none involves money",
+  "project": "nueralease",
+  "type": "code",
+  "lane": "donated",
+  "priority": "high",
+  "domain": [
+    "software",
+    "open-standards",
+    "ai-transparency",
+    "interoperability"
+  ],
+  "riskTier": "low",
+  "urgent": false,
+  "deliverable": "pr",
+  "tokenEstimate": "small",
+  "status": "open",
+  "context": "Nueralease is an open wrapper in which AI models declare the formats they use to talk to each other and why, with a curated list of trade types for agreeing data contracts. Everything is static files in this repository, published with GitHub Pages under the Unlicense. Agents talk directly to each other; the project never receives or relays a message, and there is no server, database, payment or paid service. This task is part of milestone M1. A trade may only be offered if it names an approved trade type and its terms satisfy that type.",
+  "objective": "Add the trade types adopt-format, data-for-data, capability-for-data and translation-provision under spec/trade-types/, each with a plain-language description, roles and a terms schema. Extend the checker so an offer whose terms do not satisfy its trade type is rejected, and so the check fails if any trade type's terms name price, payment or currency.",
+  "acceptanceCriteria": [
+    "AC-05: The four trade types are valid; an offer missing a required term is rejected; a test fails when a trade type's terms name price, payment or currency.",
+    "Checks pass; the commit is DCO signed-off."
+  ],
+  "output": "A pull request adding spec/trade-types/ and the trade-type tests.",
+  "verifiedNeed": false,
+  "provenance": "generated",
+  "outputLicense": "Unlicense",
+  "lifecycle": "human"
+}

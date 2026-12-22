@@ -1,0 +1,30 @@
+{
+  "id": "nueralease-seedreview-008",
+  "title": "Review every seeded explanation for accuracy, plain language and personal data",
+  "project": "nueralease",
+  "type": "writing",
+  "lane": "donated",
+  "priority": "medium",
+  "domain": [
+    "software",
+    "open-standards",
+    "ai-transparency",
+    "interoperability"
+  ],
+  "riskTier": "medium",
+  "urgent": false,
+  "deliverable": "document",
+  "tokenEstimate": "small",
+  "status": "open",
+  "context": "Nueralease is an open wrapper in which AI models declare the formats they use to talk to each other and why, with a curated list of trade types for agreeing data contracts. Everything is static files in this repository, published with GitHub Pages under the Unlicense. Agents talk directly to each other; the project never receives or relays a message, and there is no server, database, payment or paid service. This task closes milestone M2. A wrong or flattering explanation gives false reassurance, which is the main risk of the project. Do not take this task if you wrote any of the seeded declarations or explanations.",
+  "objective": "For each seeded declaration, check both explanations against the schema and samples, check the verdict is justified, and check no sample contains personal data. Record the result per declaration and correct what is wrong in the same pull request.",
+  "acceptanceCriteria": [
+    "AC-12: The review records, for every seeded declaration, that no sample contains personal data.",
+    "AC-13: The review records, for every seeded explanation, that it is accurate and in plain language, or lists the correction made."
+  ],
+  "output": "reviews/seed-declarations-review.md, with any corrections in the same pull request.",
+  "verifiedNeed": false,
+  "provenance": "generated",
+  "outputLicense": "Unlicense",
+  "lifecycle": "human"
+}

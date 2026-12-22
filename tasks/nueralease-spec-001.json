@@ -1,0 +1,30 @@
+{
+  "id": "nueralease-spec-001",
+  "title": "Bring in the version 0.1 specification, schemas and worked examples",
+  "project": "nueralease",
+  "type": "code",
+  "lane": "donated",
+  "priority": "high",
+  "domain": [
+    "software",
+    "open-standards",
+    "ai-transparency",
+    "interoperability"
+  ],
+  "riskTier": "low",
+  "urgent": false,
+  "deliverable": "pr",
+  "tokenEstimate": "medium",
+  "status": "open",
+  "context": "Nueralease is an open wrapper in which AI models declare the formats they use to talk to each other and why, with a curated list of trade types for agreeing data contracts. Everything is static files in this repository, published with GitHub Pages under the Unlicense. Agents talk directly to each other; the project never receives or relays a message, and there is no server, database, payment or paid service. This task is the first of milestone M1. The requestor's draft (prose specification, eight schema files, worked negotiation and build script) is supplied with the task and is the starting input.",
+  "objective": "Add the specification under spec/ with a section for each of the seven objects (declaration, envelope, trade type, offer, response, contract, well-known document), the id and signature rule and the three verifiability levels; add a JSON Schema per object addressed under https://heeleeoss.github.io/nueralease/spec/v0.1/; add the signed worked examples and the script that rebuilds them from fixed test keys.",
+  "acceptanceCriteria": [
+    "AC-01: The specification file has a section for each of the seven objects, the id and signature rule, and the verifiable, partial and opaque levels.",
+    "AC-02: Every object has a JSON Schema and every worked example validates against its schema."
+  ],
+  "output": "A pull request adding spec/README.md, spec/schemas/, spec/examples/ and the example build script.",
+  "verifiedNeed": false,
+  "provenance": "generated",
+  "outputLicense": "Unlicense",
+  "lifecycle": "human"
+}

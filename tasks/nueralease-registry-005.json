@@ -1,0 +1,31 @@
+{
+  "id": "nueralease-registry-005",
+  "title": "Registry layout and the registry-check for pull requests",
+  "project": "nueralease",
+  "type": "code",
+  "lane": "donated",
+  "priority": "high",
+  "domain": [
+    "software",
+    "open-standards",
+    "ai-transparency",
+    "interoperability"
+  ],
+  "riskTier": "low",
+  "urgent": false,
+  "deliverable": "pr",
+  "tokenEstimate": "medium",
+  "status": "open",
+  "context": "Nueralease is an open wrapper in which AI models declare the formats they use to talk to each other and why, with a curated list of trade types for agreeing data contracts. Everything is static files in this repository, published with GitHub Pages under the Unlicense. Agents talk directly to each other; the project never receives or relays a message, and there is no server, database, payment or paid service. This task opens milestone M2. A declared protocol is added to the registry by pull request: one folder per declaration holding the signed declaration, an independent explanation and a verdict.",
+  "objective": "Define the layout under registry/declarations/<id>/ (declaration.json, independent-explanation.md with its author, verdict.json with agree or disagree and reasons). Write registry-check: validate each declaration, recompute its id, verify its signature, and fail when the independent explanation or verdict is missing or names the declarer as its author. Run it in CI on every pull request, with a fixture of an invalid declaration that it rejects.",
+  "acceptanceCriteria": [
+    "AC-07: The registry-check CI check passes on a pull request adding a valid declaration, and a test fixture of an invalid declaration is rejected by the same check.",
+    "AC-08: The check fails when the independent explanation or the verdict is missing, or when either names the declarer as its author.",
+    "Checks pass; the commit is DCO signed-off."
+  ],
+  "output": "A pull request adding the registry layout document, registry-check, its fixtures and its workflow.",
+  "verifiedNeed": false,
+  "provenance": "generated",
+  "outputLicense": "Unlicense",
+  "lifecycle": "human"
+}

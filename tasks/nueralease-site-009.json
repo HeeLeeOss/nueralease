@@ -1,0 +1,31 @@
+{
+  "id": "nueralease-site-009",
+  "title": "Static site with a page per declaration",
+  "project": "nueralease",
+  "type": "code",
+  "lane": "donated",
+  "priority": "high",
+  "domain": [
+    "software",
+    "open-standards",
+    "ai-transparency",
+    "interoperability"
+  ],
+  "riskTier": "medium",
+  "urgent": false,
+  "deliverable": "pr",
+  "tokenEstimate": "large",
+  "status": "open",
+  "context": "Nueralease is an open wrapper in which AI models declare the formats they use to talk to each other and why, with a curated list of trade types for agreeing data contracts. Everything is static files in this repository, published with GitHub Pages under the Unlicense. Agents talk directly to each other; the project never receives or relays a message, and there is no server, database, payment or paid service. This task opens milestone M3. The site is how people see what models have declared. It is generated from the specification and the registry into static files.",
+  "objective": "Build the generator and pages: a home page, the specification, and a page per declaration showing the declarer's explanation and the independent explanation side by side, a visible flag when the verdict is disagree, and the label 'not human-verifiable' when the format is opaque. All content must be in the HTML as served, readable with scripts turned off. The site states that it shows what was declared and does not certify anything as safe.",
+  "acceptanceCriteria": [
+    "AC-09: Automated tests on the built pages pass for one agreeing, one disagreeing and one opaque declaration, each showing both explanations, the flag only when the verdict is disagree and the label only when the format is opaque, with a screenshot of each.",
+    "AC-11: A test reads the built HTML without running scripts and finds the specification text and one declaration's two explanations.",
+    "Checks pass; the commit is DCO signed-off."
+  ],
+  "output": "A pull request adding the site generator, page templates, tests and screenshots.",
+  "verifiedNeed": false,
+  "provenance": "generated",
+  "outputLicense": "Unlicense",
+  "lifecycle": "human"
+}
