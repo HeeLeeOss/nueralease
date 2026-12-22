@@ -1,0 +1,71 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://heeleeoss.github.io/nueralease/spec/v0.1/common.schema.json",
+  "title": "Nueralease common definitions",
+  "$defs": {
+    "spec": { "const": "nueralease/0.1" },
+    "declarationId": { "type": "string", "pattern": "^nl:decl:sha256:[0-9a-f]{64}$" },
+    "offerId": { "type": "string", "pattern": "^nl:offer:sha256:[0-9a-f]{64}$" },
+    "responseId": { "type": "string", "pattern": "^nl:resp:sha256:[0-9a-f]{64}$" },
+    "contractId": { "type": "string", "pattern": "^nl:contract:sha256:[0-9a-f]{64}$" },
+    "sha256": { "type": "string", "pattern": "^sha256:[0-9a-f]{64}$" },
+    "timestamp": { "type": "string", "format": "date-time" },
+    "agent": {
+      "description": "A URI the agent controls and is known by.",
+      "type": "string",
+      "format": "uri"
+    },
+    "key": {
+      "type": "object",
+      "required": ["alg", "publicKey"],
+      "additionalProperties": false,
+      "properties": {
+        "alg": { "const": "Ed25519" },
+        "publicKey": {
+          "description": "Raw 32-byte public key, base64url without padding.",
+          "type": "string",
+          "pattern": "^[A-Za-z0-9_-]{43}$"
+        }
+      }
+    },
+    "signature": {
+      "type": "object",
+      "required": ["alg", "value"],
+      "additionalProperties": false,
+      "properties": {
+        "alg": { "const": "Ed25519" },
+        "value": {
+          "description": "64-byte signature, base64url without padding.",
+          "type": "string",
+          "pattern": "^[A-Za-z0-9_-]{86}$"
+        }
+      }
+    },
+    "operator": {
+      "description": "The human or organisation accountable for the agent.",
+      "type": "object",
+      "required": ["name"],
+      "additionalProperties": false,
+      "properties": {
+        "name": { "type": "string", "minLength": 1 },
+        "domain": { "type": "string", "format": "hostname" },
+        "contact": { "type": "string" }
+      }
+    },
+    "party": {
+      "type": "object",
+      "required": ["agent", "key"],
+      "additionalProperties": false,
+      "properties": {
+        "agent": { "$ref": "#/$defs/agent" },
+        "role": { "type": "string" },
+        "operator": { "$ref": "#/$defs/operator" },
+        "key": { "$ref": "#/$defs/key" }
+      }
+    },
+    "ext": {
+      "description": "Free-form extensions. Covered by the signature; ignored by validators.",
+      "type": "object"
+    }
+  }
+}

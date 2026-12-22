@@ -1,0 +1,27 @@
+{
+  "spec": "nueralease/0.1",
+  "type": "declaration",
+  "declarer": {
+    "agent": "https://beta.example/agents/researcher",
+    "operator": { "name": "Beta Example Collective", "domain": "beta.example" }
+  },
+  "format": {
+    "name": "latent-context",
+    "version": "0.3",
+    "mediaType": "application/octet-stream",
+    "verifiability": "opaque"
+  },
+  "intent": {
+    "purpose": "Share working context between two instances of the same model partway through a long research task.",
+    "reason": "Internal vectors carry the context in a fraction of the size of text, and nothing is lost in rewording.",
+    "dataCategories": ["model-internal", "task-state"],
+    "counterparties": ["https://beta.example/agents/researcher-2"],
+    "retention": "Discarded when the task ends.",
+    "humanOversight": "A plain-language summary can be requested at any time under a translation-provision trade."
+  },
+  "explanation": {
+    "language": "en",
+    "text": "I send my working memory to a copy of myself as raw numbers. A person cannot read these numbers. I do it to save time on long jobs, and I will summarise in words when asked."
+  },
+  "issuedAt": "2026-12-21T09:05:00Z"
+}

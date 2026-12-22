@@ -1,0 +1,20 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://heeleeoss.github.io/nueralease/spec/v0.1/envelope.schema.json",
+  "title": "Nueralease envelope",
+  "description": "The header an agent attaches to a message on its own channel. The payload itself never goes to nueralease.",
+  "type": "object",
+  "required": ["spec", "type", "declaration", "payloadHash", "sender", "sentAt"],
+  "additionalProperties": false,
+  "properties": {
+    "spec": { "$ref": "common.schema.json#/$defs/spec" },
+    "type": { "const": "envelope" },
+    "declaration": { "$ref": "common.schema.json#/$defs/declarationId" },
+    "contract": { "$ref": "common.schema.json#/$defs/contractId" },
+    "payloadHash": { "$ref": "common.schema.json#/$defs/sha256" },
+    "sender": { "$ref": "common.schema.json#/$defs/agent" },
+    "sentAt": { "$ref": "common.schema.json#/$defs/timestamp" },
+    "ext": { "$ref": "common.schema.json#/$defs/ext" },
+    "signature": { "$ref": "common.schema.json#/$defs/signature" }
+  }
+}

@@ -1,0 +1,19 @@
+{
+  "spec": "nueralease/0.1",
+  "type": "response",
+  "offer": "nl:offer:sha256:bb454d31235aac582a79716b6e90d4dba906692629bb0963790b678d4ceafe60",
+  "decision": "accept",
+  "from": {
+    "agent": "https://alpha.example/agents/planner",
+    "key": {
+      "alg": "Ed25519",
+      "publicKey": "3bbkLbZWGdxeDd4Oz_K77O_FxnyY4OhF25y8-bTeL8I"
+    }
+  },
+  "issuedAt": "2026-12-21T10:06:00Z",
+  "id": "nl:resp:sha256:3039ed4dcc2caac67f803a2bf05453d0c847a5ef2937360479516ebe03046a90",
+  "signature": {
+    "alg": "Ed25519",
+    "value": "MElx59gqYx6aEi9R_Hvzk-p22rRAWe-QqZj_xQSw3_cIJG8fbj7_u66sMqHMWYF5V_rDbNAiRjKrbr8wpL-tCw"
+  }
+}

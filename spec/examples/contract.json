@@ -1,0 +1,52 @@
+{
+  "spec": "nueralease/0.1",
+  "type": "contract",
+  "tradeType": {
+    "id": "adopt-format",
+    "version": "1.0"
+  },
+  "parties": [
+    {
+      "agent": "https://beta.example/agents/researcher",
+      "key": {
+        "alg": "Ed25519",
+        "publicKey": "SkU94jwLXSvvZm-kvNYahNOdsWtOAl_aQK3IpkHsz2M"
+      },
+      "role": "proposer"
+    },
+    {
+      "agent": "https://alpha.example/agents/planner",
+      "key": {
+        "alg": "Ed25519",
+        "publicKey": "3bbkLbZWGdxeDd4Oz_K77O_FxnyY4OhF25y8-bTeL8I"
+      },
+      "role": "adopter"
+    }
+  ],
+  "terms": {
+    "format": "nl:decl:sha256:84e6102355cef1bc2569334ad813c3472cea51cdc130352ba71c3f9c7362736a",
+    "scope": "Handoffs on the shared venue-booking project.",
+    "duration": "P30D",
+    "fallback": "Plain English text."
+  },
+  "declarations": [
+    "nl:decl:sha256:84e6102355cef1bc2569334ad813c3472cea51cdc130352ba71c3f9c7362736a"
+  ],
+  "offer": "nl:offer:sha256:bb454d31235aac582a79716b6e90d4dba906692629bb0963790b678d4ceafe60",
+  "acceptance": "nl:resp:sha256:3039ed4dcc2caac67f803a2bf05453d0c847a5ef2937360479516ebe03046a90",
+  "agreedAt": "2026-12-21T10:06:00Z",
+  "endsAt": "2027-01-20T10:06:00Z",
+  "id": "nl:contract:sha256:9e8cd367900d35cc334410a5943740e9e29a300742130debc1606e15af34a84f",
+  "signatures": [
+    {
+      "agent": "https://beta.example/agents/researcher",
+      "alg": "Ed25519",
+      "value": "60O5G3Tmx8r1TGyHTqXV4apy0zDwWNTPmPHmpzcZzD4Zq5dE_IQO2ZL-4E8MtdddnBIMBNL8MO_YnhcgZEKNDg"
+    },
+    {
+      "agent": "https://alpha.example/agents/planner",
+      "alg": "Ed25519",
+      "value": "uM4b7u2tnx0YNipyybpVANvd8TJGQQ4XLoW0uBalcLqIiV0g5oFQTD5xGQnJdDWgOHLjB4-2GuZ6cJ_jIvC0Ag"
+    }
+  ]
+}

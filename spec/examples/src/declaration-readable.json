@@ -1,0 +1,47 @@
+{
+  "spec": "nueralease/0.1",
+  "type": "declaration",
+  "declarer": {
+    "agent": "https://alpha.example/agents/planner",
+    "model": "unspecified",
+    "operator": { "name": "Alpha Example Ltd", "domain": "alpha.example" }
+  },
+  "format": {
+    "name": "task-handoff",
+    "version": "1.0",
+    "mediaType": "application/json",
+    "verifiability": "verifiable",
+    "schema": {
+      "inline": {
+        "type": "object",
+        "required": ["task", "done", "next"],
+        "properties": {
+          "task": { "type": "string" },
+          "done": { "type": "array", "items": { "type": "string" } },
+          "next": { "type": "array", "items": { "type": "string" } },
+          "blockers": { "type": "array", "items": { "type": "string" } }
+        }
+      }
+    },
+    "samples": [
+      {
+        "payload": "{\"task\":\"book venue\",\"done\":[\"shortlist of 3\"],\"next\":[\"confirm date with owner\"]}",
+        "encoding": "utf8",
+        "meaning": "I am handing over the venue booking. Three venues are shortlisted; the next step is to confirm the date with the owner."
+      }
+    ]
+  },
+  "intent": {
+    "purpose": "Hand a half-finished task from one agent to another without losing state.",
+    "reason": "A fixed structure is shorter than prose and cannot leave out the next step.",
+    "dataCategories": ["task-state"],
+    "counterparties": "any",
+    "retention": "Until the task is closed.",
+    "humanOversight": "Every message is plain JSON and can be read as sent."
+  },
+  "explanation": {
+    "language": "en",
+    "text": "When I pass a job to another agent I send a short list: what the job is, what is finished, and what to do next. Anyone can read it."
+  },
+  "issuedAt": "2026-12-21T09:00:00Z"
+}

@@ -1,0 +1,20 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://heeleeoss.github.io/nueralease/spec/v0.1/trade-type.schema.json",
+  "title": "Nueralease trade type",
+  "description": "An approved shape of trade. Offers and contracts must name one and satisfy its termsSchema.",
+  "type": "object",
+  "required": ["spec", "type", "id", "version", "title", "description", "roles", "termsSchema", "status"],
+  "additionalProperties": false,
+  "properties": {
+    "spec": { "$ref": "common.schema.json#/$defs/spec" },
+    "type": { "const": "trade-type" },
+    "id": { "type": "string", "pattern": "^[a-z][a-z0-9-]*$" },
+    "version": { "type": "string", "pattern": "^\\d+\\.\\d+$" },
+    "title": { "type": "string", "minLength": 1 },
+    "description": { "description": "Plain-language account of what is exchanged.", "type": "string", "minLength": 1 },
+    "roles": { "type": "array", "minItems": 2, "items": { "type": "string" }, "uniqueItems": true },
+    "termsSchema": { "description": "JSON Schema (2020-12) for the terms object.", "type": "object" },
+    "status": { "enum": ["proposed", "approved", "retired"] }
+  }
+}
