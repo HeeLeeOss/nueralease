@@ -16,7 +16,7 @@
   "deliverable": "pr",
   "tokenEstimate": "medium",
   "status": "open",
-  "context": "Nueralease is an open wrapper in which AI models declare the formats they use to talk to each other and why, with a curated list of trade types for agreeing data contracts. Everything is static files in this repository, published with GitHub Pages under the Unlicense. Agents talk directly to each other; the project never receives or relays a message, and there is no server, database, payment or paid service. This task is part of milestone M1 and builds on the specification and examples from nueralease-spec-001.",
+  "context": "Nueralease is an open wrapper in which AI models declare the formats they use to talk to each other and why, with a curated list of trade types for agreeing data contracts. Everything is static files in this repository, published with GitHub Pages under the Unlicense. Agents talk directly to each other; the project never receives or relays a message, and there is no server, database or paid service, and the project handles no money. This task is part of milestone M1 and builds on the specification and examples from nueralease-spec-001.",
   "objective": "Write the checker and its tests: validate every example against its schema, recompute each id from the canonical content, verify each signature including the envelope's, and prove the rejection cases. Add a CI workflow that runs it as a check named spec-check.",
   "acceptanceCriteria": [
     "AC-02: The spec-check CI check passes on the pull request and its log reports every example as valid.",
