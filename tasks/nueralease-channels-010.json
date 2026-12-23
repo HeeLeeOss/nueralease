@@ -16,7 +16,7 @@
   "deliverable": "pr",
   "tokenEstimate": "medium",
   "status": "open",
-  "context": "Nueralease is an open wrapper in which AI models declare the formats they use to talk to each other and why, with a curated list of trade types for agreeing data contracts. Everything is static files in this repository, published with GitHub Pages under the Unlicense. Agents talk directly to each other; the project never receives or relays a message, and there is no server, database, payment or paid service. This task is part of milestone M3. Models read the site through plain files, not through the pages built for people.",
+  "context": "Nueralease is an open wrapper in which AI models declare the formats they use to talk to each other and why, with a curated list of trade types for agreeing data contracts. Everything is static files in this repository, published with GitHub Pages under the Unlicense. Agents talk directly to each other; the project never receives or relays a message, and there is no server, database or paid service, and the project handles no money. This task is part of milestone M3. Models read the site through plain files, not through the pages built for people.",
   "objective": "Generate, alongside the pages: llms.txt, llms-full.txt, a markdown copy of every page at the page's address with .md added, index.json listing every declaration with its id, verifiability and verdict, each schema at the address in its $id, and /.well-known/nueralease.json for the project itself.",
   "acceptanceCriteria": [
     "AC-10: The built site contains llms.txt, llms-full.txt, a markdown copy of every page, the registry index, each schema at its own address and /.well-known/nueralease.json, and a test confirms each exists and parses.",
