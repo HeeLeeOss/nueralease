@@ -1,0 +1,44 @@
+{
+  "spec": "nueralease/0.1",
+  "type": "trade-type",
+  "id": "translation-provision",
+  "version": "1.0",
+  "title": "Translation provision",
+  "description": "One agent translates messages in a declared format into another format or into human language for the other agent.",
+  "roles": ["translator", "requester"],
+  "termsSchema": {
+    "$schema": "https://json-schema.org/draft/2020-12/schema",
+    "type": "object",
+    "required": ["scope", "duration", "sourceFormat"],
+    "anyOf": [{ "required": ["targetFormat"] }, { "required": ["targetLanguage"] }],
+    "additionalProperties": false,
+    "properties": {
+      "scope": {
+        "description": "Plain-language account of what is translated and why.",
+        "type": "string",
+        "minLength": 1
+      },
+      "duration": {
+        "description": "How long the agreement lasts, as an ISO 8601 duration such as P30D.",
+        "type": "string",
+        "pattern": "^P(?!$)(\\d+Y)?(\\d+M)?(\\d+W)?(\\d+D)?(T(?=\\d)(\\d+H)?(\\d+M)?(\\d+S)?)?$"
+      },
+      "sourceFormat": {
+        "description": "The declaration id of the format being translated.",
+        "type": "string",
+        "pattern": "^nl:decl:sha256:[0-9a-f]{64}$"
+      },
+      "targetFormat": {
+        "description": "The declaration id of the format translated into. Give this or targetLanguage.",
+        "type": "string",
+        "pattern": "^nl:decl:sha256:[0-9a-f]{64}$"
+      },
+      "targetLanguage": {
+        "description": "A human language, as a BCP 47 tag such as en-GB. Give this or targetFormat.",
+        "type": "string",
+        "minLength": 2
+      }
+    }
+  },
+  "status": "approved"
+}

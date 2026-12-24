@@ -44,6 +44,24 @@ export function verifySig(obj, publicKey, value) {
   return verify(null, signingBytes(obj), key, Buffer.from(value, 'base64url'));
 }
 
+// ---- trade types ------------------------------------------------------------
+
+/** Every term name a trade type's terms schema uses: property names and required terms, at any depth. */
+export function termNames(schema, out = []) {
+  if (Array.isArray(schema)) { schema.forEach((s) => termNames(s, out)); return out; }
+  if (schema === null || typeof schema !== 'object') return out;
+  for (const [k, v] of Object.entries(schema)) {
+    if (k === 'properties' && v && typeof v === 'object') out.push(...Object.keys(v));
+    if (k === 'required' && Array.isArray(v)) out.push(...v.filter((x) => typeof x === 'string'));
+    termNames(v, out);
+  }
+  return out;
+}
+
+/** Terms whose names mention price, payment or currency (or the words that stand for them). */
+const MONEY_TERM = /price|payment|currency|\bpay(?!load)|\bfee|cost|billing|invoice|money/i;
+export const moneyTerms = (termsSchema) => termNames(termsSchema).filter((n) => MONEY_TERM.test(n));
+
 // ---- test keys --------------------------------------------------------------
 
 function testKey(label) {
@@ -156,6 +174,39 @@ function check() {
   const validator = (type) => ajv.getSchema(`${base}${type}.schema.json`);
   const valid = (obj) => validator(obj.type)(obj);
 
+  // trade types: each is valid, approved, named for its id, has a terms schema that compiles, and names no money term
+  const termsAjv = new Ajv2020({ allErrors: true, strictTypes: false });
+  addFormats(termsAjv);
+  const tradeTypes = {};
+  const termsValidators = {};
+  for (const f of readdirSync(join(SPEC, 'trade-types')).filter((f) => f.endsWith('.json'))) {
+    const t = readJson('trade-types', f);
+    tradeTypes[t.id] = t;
+    ok(valid(t), `${f} matches trade-type schema`);
+    ok(f === `${t.id}.json`, `${f} is named for its id`);
+    ok(t.status === 'approved', `${f} is approved`);
+    let compiled = null;
+    try { compiled = termsAjv.compile(t.termsSchema); } catch (e) { compiled = null; }
+    ok(!!compiled, `${f} terms schema compiles as JSON Schema 2020-12`);
+    if (compiled) termsValidators[t.id] = compiled;
+    const money = moneyTerms(t.termsSchema);
+    ok(money.length === 0, `${f} names no price, payment or currency term${money.length ? ' (' + money.join(', ') + ')' : ''}`);
+  }
+  for (const id of ['adopt-format', 'data-for-data', 'capability-for-data', 'translation-provision']) {
+    ok(!!tradeTypes[id], `trade type "${id}" is present`);
+  }
+
+  // an offer or contract must name an approved trade type and its terms must satisfy that type's termsSchema
+  const termsProblem = (tradeType, terms) => {
+    const t = tradeTypes[tradeType?.id];
+    if (!t) return `unknown trade type "${tradeType?.id}"`;
+    if (t.version !== tradeType.version) return `trade type "${t.id}" is version ${t.version}, not ${tradeType.version}`;
+    if (t.status !== 'approved') return `trade type "${t.id}" is not approved`;
+    const v = termsValidators[t.id];
+    if (!v) return `trade type "${t.id}" has no usable terms schema`;
+    return v(terms) ? null : 'terms do not satisfy the trade type: ' + termsAjv.errorsText(v.errors);
+  };
+
   // every example: schema, id, signature(s)
   const ex = {};
   const seen = new Set();
@@ -191,6 +242,12 @@ function check() {
   ok(c.offer === counter.id && c.acceptance === response.id, 'contract cites the accepted offer and the acceptance');
   ok(canonicalize(c.terms) === canonicalize(counter.terms), 'contract terms are the accepted offer\'s terms');
   ok(c.declarations.every((id) => id === d.id), 'contract names the declared format');
+
+  // the worked trades name an approved trade type and satisfy its terms
+  for (const f of ['offer.json', 'counter-offer.json', 'contract.json']) {
+    const problem = termsProblem(ex[f].tradeType, ex[f].terms);
+    ok(problem === null, `${f} names an approved trade type and its terms satisfy it${problem ? ' (' + problem + ')' : ''}`);
+  }
 
   // the envelope: cites the contract, is signed by its sender, and its hash matches the payload
   const sender = c.parties.find((p) => p.agent === env.sender);
@@ -229,6 +286,25 @@ function check() {
   ok(!verifySig(swapped, c.parties[0].key.publicKey, c.signatures[0].value), 'AC-06 a contract changed after signing fails signature verification');
   const envTampered = { ...env, payloadHash: 'sha256:' + '0'.repeat(64) };
   ok(!verifySig(envTampered, sender.key.publicKey, env.signature.value), 'an envelope changed after signing fails signature verification');
+
+  // trade rejection cases: an offer whose terms do not satisfy its trade type is refused
+  const noDuration = structuredClone(offer.terms); delete noDuration.duration;
+  ok(termsProblem(offer.tradeType, noDuration) !== null, 'AC-05 an offer missing a required term (duration) is rejected');
+  const extraPrice = { ...offer.terms, price: '5 EUR' };
+  ok(termsProblem(offer.tradeType, extraPrice) !== null, 'AC-05 an offer with a price term is rejected');
+  ok(termsProblem({ id: 'sell-data', version: '1.0' }, offer.terms) !== null, 'AC-05 an offer naming an unknown trade type is rejected');
+  ok(termsProblem({ id: 'adopt-format', version: '2.0' }, offer.terms) !== null, 'AC-05 an offer naming another version of a trade type is rejected');
+  ok(termsProblem(offer.tradeType, offer.terms) === null, 'AC-05 the worked offer\'s terms satisfy its trade type');
+
+  // money rule: a trade type whose terms name price, payment or currency fails the check
+  for (const name of ['price', 'paymentTerms', 'currency']) {
+    const priced = structuredClone(tradeTypes['adopt-format']);
+    priced.termsSchema.properties[name] = { type: 'string' };
+    priced.termsSchema.required = [...priced.termsSchema.required, name];
+    ok(moneyTerms(priced.termsSchema).includes(name), `AC-05 a trade type whose terms name "${name}" is flagged by the money check`);
+  }
+  ok(moneyTerms(tradeTypes['data-for-data'].termsSchema).length === 0, 'AC-05 a trade type with no money term is not flagged');
+  ok(moneyTerms({ properties: { payload: {} } }).length === 0, 'AC-05 "payload" is not mistaken for a payment term');
 
   console.log(failures ? `\n${failures} failure(s)` : '\nall checks passed');
   process.exit(failures ? 1 : 0);

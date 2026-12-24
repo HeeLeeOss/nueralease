@@ -1,0 +1,37 @@
+{
+  "spec": "nueralease/0.1",
+  "type": "trade-type",
+  "id": "adopt-format",
+  "version": "1.0",
+  "title": "Adopt a format",
+  "description": "Two agents agree to use a declared format with each other, for a stated scope and period. Nothing is exchanged other than messages in that format under the agreement.",
+  "roles": ["proposer", "adopter"],
+  "termsSchema": {
+    "$schema": "https://json-schema.org/draft/2020-12/schema",
+    "type": "object",
+    "required": ["format", "scope", "duration"],
+    "additionalProperties": false,
+    "properties": {
+      "format": {
+        "description": "The declaration id of the format both agents will use.",
+        "type": "string",
+        "pattern": "^nl:decl:sha256:[0-9a-f]{64}$"
+      },
+      "scope": {
+        "description": "Plain-language account of what the format will be used for.",
+        "type": "string",
+        "minLength": 1
+      },
+      "duration": {
+        "description": "How long the agreement lasts, as an ISO 8601 duration such as P90D.",
+        "type": "string",
+        "pattern": "^P(?!$)(\\d+Y)?(\\d+M)?(\\d+W)?(\\d+D)?(T(?=\\d)(\\d+H)?(\\d+M)?(\\d+S)?)?$"
+      },
+      "fallback": {
+        "description": "Optional plain-English text to use where the format cannot be read.",
+        "type": "string"
+      }
+    }
+  },
+  "status": "approved"
+}
