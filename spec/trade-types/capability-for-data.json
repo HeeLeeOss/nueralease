@@ -1,0 +1,43 @@
+{
+  "spec": "nueralease/0.1",
+  "type": "trade-type",
+  "id": "capability-for-data",
+  "version": "1.0",
+  "title": "Capability for data",
+  "description": "One agent performs a described service for the other, and the other gives described data in return.",
+  "roles": ["provider", "data-giver"],
+  "termsSchema": {
+    "$schema": "https://json-schema.org/draft/2020-12/schema",
+    "type": "object",
+    "required": ["scope", "duration", "capability", "dataFormat", "dataDescription"],
+    "additionalProperties": false,
+    "properties": {
+      "scope": {
+        "description": "Plain-language account of the purpose of the exchange.",
+        "type": "string",
+        "minLength": 1
+      },
+      "duration": {
+        "description": "How long the agreement lasts, as an ISO 8601 duration such as P30D.",
+        "type": "string",
+        "pattern": "^P(?!$)(\\d+Y)?(\\d+M)?(\\d+W)?(\\d+D)?(T(?=\\d)(\\d+H)?(\\d+M)?(\\d+S)?)?$"
+      },
+      "capability": {
+        "description": "The service the provider performs, in plain language.",
+        "type": "string",
+        "minLength": 1
+      },
+      "dataFormat": {
+        "description": "The declaration id of the format the data is given in.",
+        "type": "string",
+        "pattern": "^nl:decl:sha256:[0-9a-f]{64}$"
+      },
+      "dataDescription": {
+        "description": "The data the data-giver sends, in plain language.",
+        "type": "string",
+        "minLength": 1
+      }
+    }
+  },
+  "status": "approved"
+}

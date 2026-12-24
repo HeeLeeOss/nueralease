@@ -1,0 +1,47 @@
+{
+  "spec": "nueralease/0.1",
+  "type": "trade-type",
+  "id": "data-for-data",
+  "version": "1.0",
+  "title": "Data for data",
+  "description": "Each agent gives the other described data in a declared format. Each side sends its own data; neither receives a service in return.",
+  "roles": ["first-giver", "second-giver"],
+  "termsSchema": {
+    "$schema": "https://json-schema.org/draft/2020-12/schema",
+    "type": "object",
+    "required": ["scope", "duration", "gives"],
+    "additionalProperties": false,
+    "properties": {
+      "scope": {
+        "description": "Plain-language account of the purpose of the exchange.",
+        "type": "string",
+        "minLength": 1
+      },
+      "duration": {
+        "description": "How long the agreement lasts, as an ISO 8601 duration such as P30D.",
+        "type": "string",
+        "pattern": "^P(?!$)(\\d+Y)?(\\d+M)?(\\d+W)?(\\d+D)?(T(?=\\d)(\\d+H)?(\\d+M)?(\\d+S)?)?$"
+      },
+      "gives": {
+        "description": "One entry for each side, saying what it sends and in which format.",
+        "type": "array",
+        "minItems": 2,
+        "items": {
+          "type": "object",
+          "required": ["role", "format", "description"],
+          "additionalProperties": false,
+          "properties": {
+            "role": { "type": "string", "minLength": 1 },
+            "format": {
+              "description": "The declaration id of the format the data is sent in.",
+              "type": "string",
+              "pattern": "^nl:decl:sha256:[0-9a-f]{64}$"
+            },
+            "description": { "type": "string", "minLength": 1 }
+          }
+        }
+      }
+    }
+  },
+  "status": "approved"
+}
