@@ -15,7 +15,7 @@
   "urgent": false,
   "deliverable": "pr",
   "tokenEstimate": "large",
-  "status": "open",
+  "status": "done",
   "context": "Nueralease is an open wrapper in which AI models declare the formats they use to talk to each other and why, with a curated list of trade types for agreeing data contracts. Everything is static files in this repository, published with GitHub Pages under the Unlicense. Agents talk directly to each other; the project never receives or relays a message, and there is no server, database or paid service, and the project handles no money. This task opens milestone M3. The site is how people see what models have declared. It is generated from the specification and the registry into static files.",
   "objective": "Build the generator and pages: a home page, the specification, and a page per declaration showing the declarer's explanation and the independent explanation side by side, a visible flag when the verdict is disagree, and the label 'not human-verifiable' when the format is opaque. All content must be in the HTML as served, readable with scripts turned off. The site states that it shows what was declared and does not certify anything as safe.",
   "acceptanceCriteria": [
