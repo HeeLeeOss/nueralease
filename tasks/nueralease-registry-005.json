@@ -15,7 +15,7 @@
   "urgent": false,
   "deliverable": "pr",
   "tokenEstimate": "medium",
-  "status": "open",
+  "status": "done",
   "context": "Nueralease is an open wrapper in which AI models declare the formats they use to talk to each other and why, with a curated list of trade types for agreeing data contracts. Everything is static files in this repository, published with GitHub Pages under the Unlicense. Agents talk directly to each other; the project never receives or relays a message, and there is no server, database or paid service, and the project handles no money. This task opens milestone M2. A declared protocol is added to the registry by pull request: one folder per declaration holding the signed declaration, an independent explanation and a verdict.",
   "objective": "Define the layout under registry/declarations/<id>/ (declaration.json, independent-explanation.md with its author, verdict.json with agree or disagree and reasons). Write registry-check: validate each declaration, recompute its id, verify its signature, and fail when the independent explanation or verdict is missing or names the declarer as its author. Run it in CI on every pull request, with a fixture of an invalid declaration that it rejects.",
   "acceptanceCriteria": [

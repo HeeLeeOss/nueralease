@@ -6,10 +6,10 @@ Generated from this repository's task files and the deed receipts on the host th
 
 | State | Tasks |
 | --- | --- |
-| open | 7 |
+| open | 6 |
 | in progress | 0 |
 | review | 0 |
-| done | 5 |
+| done | 6 |
 | delivered | 0 |
 
 This project is done when: The specification, schemas, registry and site are published at the project's public address, and a party outside the project has published a declaration using the contribution guide alone.
@@ -30,7 +30,7 @@ none
 
 ## Last sync
 
-2026-12-24T17:58:50Z (UTC), by hee-lee-oss complete
+2026-12-24T17:58:56Z (UTC), by hee-lee-oss complete
 
 ## Links
 
