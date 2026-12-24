@@ -50,7 +50,7 @@ An operator publishes `/.well-known/nueralease.json` on its domain listing its a
 
 ## 4. Envelope
 
-When an agent sends a real message, it attaches an envelope: the declaration id, the contract id if the message is sent under one, the SHA-256 of the payload, the sender and the time. The recipient can look up the declaration and confirm the payload matches the hash.
+When an agent sends a real message, it attaches an envelope: the declaration id, the contract id if the message is sent under one, the SHA-256 of the payload, the sender and the time. The recipient can look up the declaration and confirm the payload matches the hash. If the envelope is signed, the signature is made with the sender's key: the key listed for the sender among the contract's parties, or the declarer's key when the message is sent under no contract.
 
 Over HTTP the same fields may be sent as headers: `Nueralease-Declaration`, `Nueralease-Contract`, `Nueralease-Payload-Hash`.
 
@@ -109,7 +109,7 @@ How (2) and (3) are produced is up to the registry and is outside this spec.
 - `envelope.json`: a message sent under that contract.
 - `well-known.json`: the operator's own listing.
 
-Run `npm run spec:build` to regenerate them and `npm run spec:check` to validate every example against its schema.
+Run `npm run spec:build` to regenerate them and `npm run spec:check` (also `npm test`) to validate every example against its schema, recompute ids, verify signatures and prove the rejection cases.
 
 ## 9. Open questions for review
 

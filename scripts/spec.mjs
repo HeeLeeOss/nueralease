@@ -1,10 +1,11 @@
 // Builds the signed worked examples and checks the spec.
 //   node scripts/spec.mjs build   regenerate spec/examples/*.json from spec/examples/src
-//   node scripts/spec.mjs check   validate every worked example against its schema
+//   node scripts/spec.mjs check   validate examples against schemas, recompute ids, verify signatures,
+//                                 and prove that the rules reject what they should
 //
 // The keys used here are derived from fixed public labels. They are TEST KEYS.
 import { readFileSync, writeFileSync, readdirSync } from 'node:fs';
-import { createHash, createPrivateKey, createPublicKey, sign } from 'node:crypto';
+import { createHash, createPrivateKey, createPublicKey, sign, verify } from 'node:crypto';
 import { fileURLToPath } from 'node:url';
 import { join } from 'node:path';
 import Ajv2020 from 'ajv/dist/2020.js';
@@ -36,6 +37,12 @@ export function signingBytes(obj) {
 }
 const ID_PREFIX = { declaration: 'decl', offer: 'offer', response: 'resp', contract: 'contract' };
 export const idOf = (obj) => `nl:${ID_PREFIX[obj.type]}:sha256:${sha256hex(signingBytes(obj))}`;
+
+/** True when `value` is a valid Ed25519 signature of the object's signing bytes by `publicKey`. */
+export function verifySig(obj, publicKey, value) {
+  const key = createPublicKey({ key: { kty: 'OKP', crv: 'Ed25519', x: publicKey }, format: 'jwk' });
+  return verify(null, signingBytes(obj), key, Buffer.from(value, 'base64url'));
+}
 
 // ---- test keys --------------------------------------------------------------
 
@@ -137,7 +144,6 @@ function build() {
 
 // ---- check ------------------------------------------------------------------
 
-/** Validates every worked example against the schema for its type. */
 function check() {
   let failures = 0;
   const ok = (cond, msg) => { console.log(`${cond ? 'ok  ' : 'FAIL'} ${msg}`); if (!cond) failures++; };
@@ -147,19 +153,82 @@ function check() {
   const schemaFiles = readdirSync(join(SPEC, 'schemas')).filter((f) => f.endsWith('.json'));
   for (const f of schemaFiles) ajv.addSchema(readJson('schemas', f));
   const base = 'https://heeleeoss.github.io/nueralease/spec/v0.1/';
+  const validator = (type) => ajv.getSchema(`${base}${type}.schema.json`);
+  const valid = (obj) => validator(obj.type)(obj);
 
+  // every example: schema, id, signature(s)
+  const ex = {};
   const seen = new Set();
   for (const f of readdirSync(join(SPEC, 'examples')).filter((f) => f.endsWith('.json'))) {
-    const o = readJson('examples', f);
-    const v = ajv.getSchema(`${base}${o.type}.schema.json`);
+    const o = (ex[f] = readJson('examples', f));
+    const v = validator(o.type);
     if (!v) { ok(false, `${f} has no schema for type "${o.type}"`); continue; }
     const pass = v(o);
     seen.add(o.type);
     ok(pass, `${f} matches ${o.type} schema${pass ? '' : ' ' + JSON.stringify(v.errors)}`);
+    if (ID_PREFIX[o.type]) ok(o.id === idOf(o), `${f} id is the hash of its content`);
+    if (o.type === 'declaration') ok(verifySig(o, o.declarer.key.publicKey, o.signature.value), `${f} signature verifies`);
+    if (o.type === 'offer' || o.type === 'response') ok(verifySig(o, o.from.key.publicKey, o.signature.value), `${f} signature verifies`);
+    if (o.type === 'contract') {
+      ok(o.signatures.length === o.parties.length, `${f} has one signature per party`);
+      for (const p of o.parties) {
+        const s = o.signatures.find((s) => s.agent === p.agent);
+        ok(!!s && verifySig(o, p.key.publicKey, s.value), `${f} signed by ${p.agent}`);
+      }
+    }
   }
   for (const type of ['declaration', 'envelope', 'offer', 'response', 'contract', 'well-known']) {
     ok(seen.has(type), `there is a worked example of type "${type}"`);
   }
+
+  // the worked negotiation: each step cites the one before (AC-06)
+  const offer = ex['offer.json'], counter = ex['counter-offer.json'], response = ex['response.json'];
+  const c = ex['contract.json'], env = ex['envelope.json'], d = ex['declaration-readable.json'];
+  ok(counter.inReplyTo === offer.id, 'counter-offer replies to the offer');
+  ok(counter.from.agent === offer.to && counter.to === offer.from.agent, 'counter-offer comes from the party the offer was sent to');
+  ok(response.offer === counter.id && response.decision === 'accept', 'response accepts the counter-offer');
+  ok(response.from.agent === counter.to, 'acceptance comes from the party the counter-offer was sent to');
+  ok(c.offer === counter.id && c.acceptance === response.id, 'contract cites the accepted offer and the acceptance');
+  ok(canonicalize(c.terms) === canonicalize(counter.terms), 'contract terms are the accepted offer\'s terms');
+  ok(c.declarations.every((id) => id === d.id), 'contract names the declared format');
+
+  // the envelope: cites the contract, is signed by its sender, and its hash matches the payload
+  const sender = c.parties.find((p) => p.agent === env.sender);
+  ok(env.contract === c.id && env.declaration === d.id, 'envelope cites the contract and the declaration');
+  ok(!!sender && verifySig(env, sender.key.publicKey, env.signature.value), 'envelope signature verifies against the sender\'s key in the contract');
+  const payload = d.format.samples[0].payload;
+  ok(env.payloadHash === 'sha256:' + sha256hex(Buffer.from(payload, 'utf8')), 'envelope payload hash matches the payload');
+
+  // rejection cases: the rules must refuse these
+  const tampered = structuredClone(d);
+  tampered.intent.retention = 'Forever.';
+  ok(!verifySig(tampered, d.declarer.key.publicKey, d.signature.value), 'AC-03 a declaration changed after signing fails signature verification');
+  ok(idOf(tampered) !== d.id, 'AC-03 a declaration changed after signing has a different id');
+  const unsigned = structuredClone(d); delete unsigned.signature;
+  ok(!valid(unsigned), 'AC-03 a declaration with no signature fails the schema');
+  const wrongKey = ex['declaration-opaque.json'].declarer.key.publicKey;
+  ok(!verifySig(d, wrongKey, d.signature.value), 'AC-03 a signature does not verify against another agent\'s key');
+
+  const noSchema = structuredClone(d); delete noSchema.format.schema;
+  ok(!valid(noSchema), 'AC-04 "verifiable" with no schema or decoder is rejected');
+  const withDecoder = structuredClone(noSchema);
+  withDecoder.format.decoder = { description: 'Parse as JSON.' };
+  ok(valid(withDecoder), 'AC-04 "verifiable" with a decoder and no schema is accepted');
+  const verifiableNoSamples = structuredClone(d); delete verifiableNoSamples.format.samples;
+  ok(!valid(verifiableNoSamples), 'AC-04 "verifiable" with no samples is rejected');
+  const partialNoSamples = structuredClone(d);
+  partialNoSamples.format.verifiability = 'partial'; delete partialNoSamples.format.samples;
+  ok(!valid(partialNoSamples), 'AC-04 "partial" with no samples is rejected');
+  const opaque = ex['declaration-opaque.json'];
+  ok(opaque.format.verifiability === 'opaque' && !opaque.format.schema && !opaque.format.decoder && !opaque.format.samples && valid(opaque),
+    'AC-04 "opaque" with no schema, decoder or samples is accepted');
+
+  const oneSig = structuredClone(c); oneSig.signatures.pop();
+  ok(!valid(oneSig), 'AC-06 a contract with one signature is rejected');
+  const swapped = structuredClone(c); swapped.terms.duration = 'P365D';
+  ok(!verifySig(swapped, c.parties[0].key.publicKey, c.signatures[0].value), 'AC-06 a contract changed after signing fails signature verification');
+  const envTampered = { ...env, payloadHash: 'sha256:' + '0'.repeat(64) };
+  ok(!verifySig(envTampered, sender.key.publicKey, env.signature.value), 'an envelope changed after signing fails signature verification');
 
   console.log(failures ? `\n${failures} failure(s)` : '\nall checks passed');
   process.exit(failures ? 1 : 0);

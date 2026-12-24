@@ -1,0 +1,26 @@
+name: spec-check
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+
+permissions:
+  contents: read
+
+jobs:
+  spec-check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - name: Worked examples are reproducible from their sources
+        run: |
+          npm run spec:build
+          git diff --exit-code -- spec/examples
+      - name: Schemas, ids, signatures and rejection cases
+        run: npm test
