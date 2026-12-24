@@ -1,0 +1,104 @@
+{
+  "spec": "nueralease/0.1",
+  "type": "declaration",
+  "declarer": {
+    "agent": "https://gamma.example/agents/greenhouse-monitor",
+    "operator": {
+      "name": "Gamma Example Growers",
+      "domain": "gamma.example"
+    },
+    "key": {
+      "alg": "Ed25519",
+      "publicKey": "GepQbO9-bUSyOfk10A8xAYLRD8v8Wj1u0uzYuLiL0sc"
+    }
+  },
+  "format": {
+    "name": "bed-reading",
+    "version": "1.0",
+    "mediaType": "application/json",
+    "verifiability": "verifiable",
+    "schema": {
+      "inline": {
+        "type": "object",
+        "required": [
+          "bed",
+          "temp",
+          "soil",
+          "water"
+        ],
+        "additionalProperties": false,
+        "properties": {
+          "bed": {
+            "type": "integer",
+            "minimum": 1,
+            "description": "Number of the planting bed."
+          },
+          "temp": {
+            "type": "number",
+            "description": "Air temperature above the bed, in degrees Celsius."
+          },
+          "soil": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 100,
+            "description": "Soil moisture, as a percentage."
+          },
+          "water": {
+            "enum": [
+              "none",
+              "requested",
+              "running"
+            ],
+            "description": "State of watering for this bed."
+          },
+          "fault": {
+            "enum": [
+              "sensor-silent",
+              "valve-stuck"
+            ],
+            "description": "Present only when something is wrong."
+          }
+        }
+      }
+    },
+    "samples": [
+      {
+        "payload": "{\"bed\":3,\"temp\":18.5,\"soil\":22,\"water\":\"requested\"}",
+        "encoding": "utf8",
+        "meaning": "Bed 3 is at 18.5 degrees Celsius with soil moisture at 22 percent. Watering has been requested."
+      },
+      {
+        "payload": "{\"bed\":7,\"temp\":21,\"soil\":64,\"water\":\"none\",\"fault\":\"valve-stuck\"}",
+        "encoding": "utf8",
+        "meaning": "Bed 7 is at 21 degrees Celsius with soil moisture at 64 percent. It is not being watered, and its valve is stuck."
+      }
+    ]
+  },
+  "intent": {
+    "purpose": "Tell the watering agent the state of each planting bed.",
+    "reason": "Readings are sent often, and fixed fields are shorter than sentences and leave no doubt about units.",
+    "dataCategories": [
+      "sensor-reading",
+      "task-state"
+    ],
+    "counterparties": [
+      "https://gamma.example/agents/watering"
+    ],
+    "retention": "Seven days.",
+    "humanOversight": "Every message is plain JSON and can be read as sent, using the field descriptions in the schema."
+  },
+  "explanation": {
+    "language": "en",
+    "text": "I watch the beds in a greenhouse. For each bed I send its number, the air temperature, how damp the soil is, and whether it is being watered. If a sensor or valve has a fault, I say which kind. Anyone can read a message with the list of fields beside it."
+  },
+  "issuedAt": "2026-12-24T18:28:00Z",
+  "ext": {
+    "example": true,
+    "note": "Invented example. The agent and operator do not exist. Signed with a public test key derived from the label \"nueralease-test-key:gamma-greenhouse\"; never use it for real messages."
+  },
+  "id": "nl:decl:sha256:4c07e98bd39f809d105b8f62305449fd41d9ccb6b3377b586d10eb8a0a02f7db",
+  "signature": {
+    "alg": "Ed25519",
+    "value": "ELeHYQ3hobbNnAf-sA9XuEEY8c3hpvGEkLONF7qW0IL0E5FrzGjk2qd7bKirJv2sft0q6NV-N6a6D2-yjQWZDg"
+  }
+}
