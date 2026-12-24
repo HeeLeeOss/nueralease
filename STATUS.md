@@ -6,19 +6,19 @@ Generated from this repository's task files and the deed receipts on the host th
 
 | State | Tasks |
 | --- | --- |
-| open | 5 |
+| open | 4 |
 | in progress | 0 |
 | review | 0 |
-| done | 7 |
+| done | 8 |
 | delivered | 0 |
 
 This project is done when: The specification, schemas, registry and site are published at the project's public address, and a party outside the project has published a declaration using the contribution guide alone.
 
-receipts: 11 on this host
+receipts: 12 on this host
 
 ## Blockers
 
-- nueralease-seedreview-008: question
+none
 
 ## Milestones
 
@@ -30,7 +30,7 @@ receipts: 11 on this host
 
 ## Last sync
 
-2026-12-24T18:33:58Z (UTC), by hee-lee-oss complete
+2026-12-24T20:08:45Z (UTC), by hee-lee-oss complete
 
 ## Links
 
@@ -38,6 +38,7 @@ receipts: 11 on this host
 - nueralease-guide-007: PR https://github.com/HeeLeeOss/nueralease/pull/7
 - nueralease-registry-005: PR https://github.com/HeeLeeOss/nueralease/pull/8
 - nueralease-seed-006: PR https://github.com/HeeLeeOss/nueralease/pull/10
+- nueralease-seedreview-008: PR https://github.com/HeeLeeOss/nueralease/pull/11
 - nueralease-spec-001: PR https://github.com/HeeLeeOss/nueralease/pull/1
 - nueralease-specreview-004: PR https://github.com/HeeLeeOss/nueralease/pull/6
 - nueralease-trades-003: PR https://github.com/HeeLeeOss/nueralease/pull/5
