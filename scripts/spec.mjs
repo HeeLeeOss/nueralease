@@ -5,44 +5,19 @@
 //
 // The keys used here are derived from fixed public labels. They are TEST KEYS.
 import { readFileSync, writeFileSync, readdirSync } from 'node:fs';
-import { createHash, createPrivateKey, createPublicKey, sign, verify } from 'node:crypto';
+import { createHash, createPrivateKey, createPublicKey, sign } from 'node:crypto';
 import { fileURLToPath } from 'node:url';
 import { join } from 'node:path';
 import Ajv2020 from 'ajv/dist/2020.js';
 import addFormats from 'ajv-formats';
+import { canonicalize, signingBytes, ID_PREFIX, idOf, verifySig, sha256hex } from './core.mjs';
+
+export { canonicalize, signingBytes, idOf, verifySig };
 
 const SPEC = fileURLToPath(new URL('../spec/', import.meta.url));
 const readJson = (...p) => JSON.parse(readFileSync(join(SPEC, ...p), 'utf8'));
 const writeJson = (name, obj) =>
   writeFileSync(join(SPEC, 'examples', name), JSON.stringify(obj, null, 2) + '\n');
-const sha256hex = (buf) => createHash('sha256').update(buf).digest('hex');
-
-// ---- core rules of the spec -------------------------------------------------
-
-/** JSON Canonicalization Scheme (RFC 8785): sorted keys, no whitespace, ECMAScript number and string forms. */
-export function canonicalize(v) {
-  if (v === null || typeof v !== 'object') {
-    if (typeof v === 'number' && !Number.isFinite(v)) throw new Error('non-finite number');
-    return JSON.stringify(v);
-  }
-  if (Array.isArray(v)) return '[' + v.map(canonicalize).join(',') + ']';
-  return '{' + Object.keys(v).filter((k) => v[k] !== undefined).sort()
-    .map((k) => JSON.stringify(k) + ':' + canonicalize(v[k])).join(',') + '}';
-}
-
-/** The bytes that are hashed for the id and signed: JCS of the object without id/signature(s). */
-export function signingBytes(obj) {
-  const { id, signature, signatures, ...body } = obj;
-  return Buffer.from(canonicalize(body), 'utf8');
-}
-const ID_PREFIX = { declaration: 'decl', offer: 'offer', response: 'resp', contract: 'contract' };
-export const idOf = (obj) => `nl:${ID_PREFIX[obj.type]}:sha256:${sha256hex(signingBytes(obj))}`;
-
-/** True when `value` is a valid Ed25519 signature of the object's signing bytes by `publicKey`. */
-export function verifySig(obj, publicKey, value) {
-  const key = createPublicKey({ key: { kty: 'OKP', crv: 'Ed25519', x: publicKey }, format: 'jwk' });
-  return verify(null, signingBytes(obj), key, Buffer.from(value, 'base64url'));
-}
 
 // ---- trade types ------------------------------------------------------------
 
