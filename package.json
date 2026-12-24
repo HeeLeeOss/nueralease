@@ -7,7 +7,9 @@
   "scripts": {
     "spec:build": "node scripts/spec.mjs build",
     "spec:check": "node scripts/spec.mjs check",
-    "test": "node scripts/spec.mjs check"
+    "registry:check": "node scripts/registry-check.mjs",
+    "registry:test": "node --test test/registry.test.mjs",
+    "test": "node scripts/spec.mjs check && node --test test/registry.test.mjs && node scripts/registry-check.mjs"
   },
   "devDependencies": {
     "ajv": "^8.20.0",

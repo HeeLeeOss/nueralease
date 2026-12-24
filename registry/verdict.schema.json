@@ -1,0 +1,17 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Nueralease registry verdict",
+  "description": "Whether the independent explanation agrees with the declarer's own, and why.",
+  "type": "object",
+  "required": ["author", "verdict", "reasons"],
+  "additionalProperties": false,
+  "properties": {
+    "author": { "type": "string", "pattern": "[\\p{L}\\p{N}]" },
+    "verdict": { "enum": ["agree", "disagree"] },
+    "reasons": {
+      "type": "array",
+      "minItems": 1,
+      "items": { "type": "string", "pattern": "\\S" }
+    }
+  }
+}
