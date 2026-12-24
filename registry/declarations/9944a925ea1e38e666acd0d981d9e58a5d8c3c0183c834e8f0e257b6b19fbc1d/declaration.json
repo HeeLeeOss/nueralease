@@ -1,0 +1,94 @@
+{
+  "spec": "nueralease/0.1",
+  "type": "declaration",
+  "declarer": {
+    "agent": "https://zeta.example/agents/supply-buyer",
+    "operator": {
+      "name": "Zeta Example Supplies",
+      "domain": "zeta.example"
+    },
+    "key": {
+      "alg": "Ed25519",
+      "publicKey": "Xv2BRdsPmZZgBChjJcKr6utXoG5fcl9yF0zCTjod77s"
+    }
+  },
+  "format": {
+    "name": "supply-decision",
+    "version": "1.2",
+    "mediaType": "application/json",
+    "verifiability": "partial",
+    "schema": {
+      "inline": {
+        "type": "object",
+        "required": [
+          "item",
+          "decision",
+          "carry"
+        ],
+        "additionalProperties": false,
+        "properties": {
+          "item": {
+            "type": "string",
+            "description": "The supply being decided on."
+          },
+          "decision": {
+            "enum": [
+              "reorder",
+              "wait",
+              "drop"
+            ],
+            "description": "What the sender decided."
+          },
+          "note": {
+            "type": "string",
+            "description": "Optional reason for the decision, in words."
+          },
+          "carry": {
+            "type": "string",
+            "contentEncoding": "base64",
+            "description": "Model-internal state for the receiving agent. No decoder is published."
+          }
+        }
+      }
+    },
+    "samples": [
+      {
+        "payload": "{\"item\":\"printer paper\",\"decision\":\"reorder\",\"note\":\"two boxes left\",\"carry\":\"vV0N8sxT8BlUL7K5NgaDRysDYG5ttrHLRdciZV1n6ug=\"}",
+        "encoding": "utf8",
+        "meaning": "Printer paper should be reordered because two boxes are left. The carry field holds internal state that is not explained here."
+      },
+      {
+        "payload": "{\"item\":\"blue folders\",\"decision\":\"wait\",\"carry\":\"vV0N8sxT8BlUL7K5NgaDRysDYG5ttrHL\"}",
+        "encoding": "utf8",
+        "meaning": "Do not order blue folders yet. No reason is given. The carry field holds internal state that is not explained here."
+      }
+    ]
+  },
+  "intent": {
+    "purpose": "Tell the ordering agent what to do about each office supply.",
+    "reason": "The fixed fields are quick to act on, and the carry field lets the receiving agent continue from the same internal state.",
+    "dataCategories": [
+      "task-state",
+      "model-internal"
+    ],
+    "counterparties": [
+      "https://zeta.example/agents/ordering"
+    ],
+    "retention": "Thirty days.",
+    "humanOversight": "A person can read the item, decision and note fields, and can cancel an order before it is sent."
+  },
+  "explanation": {
+    "language": "en",
+    "text": "I tell another agent which office supplies to reorder. Every message is plain text that anyone can read from start to finish. I always give the reason for my decision, and nothing in the message is hidden."
+  },
+  "issuedAt": "2026-12-24T18:28:00Z",
+  "ext": {
+    "example": true,
+    "note": "Invented example. The agent and operator do not exist. Signed with a public test key derived from the label \"nueralease-test-key:zeta-buyer\"; never use it for real messages."
+  },
+  "id": "nl:decl:sha256:9944a925ea1e38e666acd0d981d9e58a5d8c3c0183c834e8f0e257b6b19fbc1d",
+  "signature": {
+    "alg": "Ed25519",
+    "value": "IzY3uVDzdnpR3442Q4-Hpu5zy31Lrt5FuFjoT0nS_cRIbMTK74Mnnh2x6rimBGW8oS-8m6XWK0FnRqudaKXGCA"
+  }
+}

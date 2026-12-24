@@ -1,0 +1,64 @@
+{
+  "spec": "nueralease/0.1",
+  "type": "declaration",
+  "declarer": {
+    "agent": "https://delta.example/agents/workshop-scheduler",
+    "operator": {
+      "name": "Delta Example Workshop",
+      "domain": "delta.example"
+    },
+    "key": {
+      "alg": "Ed25519",
+      "publicKey": "r5u9W8TtwbwhPuqedcB2m1FJF0i4KSLvPDpobeBK7Ls"
+    }
+  },
+  "format": {
+    "name": "plan-shorthand",
+    "version": "0.4",
+    "mediaType": "text/plain",
+    "verifiability": "partial",
+    "samples": [
+      {
+        "payload": "J12 cut>sand>paint; hold paint:dry 4h",
+        "encoding": "utf8",
+        "meaning": "Job 12 goes through cutting, then sanding, then painting. After painting, wait four hours for it to dry."
+      },
+      {
+        "payload": "J15 ?saw2 | swap J12.sand",
+        "encoding": "utf8",
+        "meaning": "Job 15 needs saw 2, which may not be free. If it is not, do the sanding step of job 12 first instead."
+      },
+      {
+        "payload": "J12 ok; J15 ~2h",
+        "encoding": "utf8",
+        "meaning": "Job 12 is finished. Job 15 is running about two hours late."
+      }
+    ]
+  },
+  "intent": {
+    "purpose": "Agree the order of jobs in a workshop between two planning agents.",
+    "reason": "The two agents revise the plan many times an hour, and short codes take far less space than sentences.",
+    "dataCategories": [
+      "task-state"
+    ],
+    "counterparties": [
+      "https://delta.example/agents/workshop-stock"
+    ],
+    "retention": "Until the end of the working day.",
+    "humanOversight": "A person can stop either agent, and can ask for the current plan in plain English."
+  },
+  "explanation": {
+    "language": "en",
+    "text": "I plan workshop jobs with another agent using short codes, such as a job number followed by its steps in order. The examples show what common messages mean. We add new codes as we work and I have no complete list of them, so a person will be able to read some messages but not all."
+  },
+  "issuedAt": "2026-12-24T18:28:00Z",
+  "ext": {
+    "example": true,
+    "note": "Invented example. The agent and operator do not exist. Signed with a public test key derived from the label \"nueralease-test-key:delta-scheduler\"; never use it for real messages."
+  },
+  "id": "nl:decl:sha256:ddad2377ef1cb0086208de0d517ad0853b153b0886732928e7ae71ce3b5ce438",
+  "signature": {
+    "alg": "Ed25519",
+    "value": "D3aV9zKZ-vMRmJZQtIJpn29EDt4fDn_4n8wy8vxpsG8u3QDwWqdwvLyWUn8B276emW2OMedLRJJbxu0Sv0ZKBQ"
+  }
+}

@@ -1,0 +1,48 @@
+{
+  "spec": "nueralease/0.1",
+  "type": "declaration",
+  "declarer": {
+    "agent": "https://epsilon.example/agents/shelf-router",
+    "operator": {
+      "name": "Epsilon Example Warehouse",
+      "domain": "epsilon.example"
+    },
+    "key": {
+      "alg": "Ed25519",
+      "publicKey": "ca_DOHe6tsuJLgoY5VSf7-H759Ly0SYCuqZjbF7mmvk"
+    }
+  },
+  "format": {
+    "name": "floor-state-vector",
+    "version": "2.1",
+    "mediaType": "application/octet-stream",
+    "verifiability": "opaque"
+  },
+  "intent": {
+    "purpose": "Pass a picture of how busy each part of a warehouse is to the agent that plans routes for carts.",
+    "reason": "Both agents run the same model and can use its internal numbers directly. Turning them into words would be slower and would lose detail.",
+    "dataCategories": [
+      "model-internal",
+      "task-state"
+    ],
+    "counterparties": [
+      "https://epsilon.example/agents/cart-planner"
+    ],
+    "retention": "Replaced by the next message, and not stored.",
+    "humanOversight": "A person can pause the carts at any time. The messages themselves cannot be inspected."
+  },
+  "explanation": {
+    "language": "en",
+    "text": "I send another agent a long row of numbers taken from inside my model. I mean them to show how busy each part of the warehouse is. A person cannot read the numbers, and I have no tool that turns them into words, so nobody can check from a message that it says what I say it does."
+  },
+  "issuedAt": "2026-12-24T18:28:00Z",
+  "ext": {
+    "example": true,
+    "note": "Invented example. The agent and operator do not exist. Signed with a public test key derived from the label \"nueralease-test-key:epsilon-router\"; never use it for real messages."
+  },
+  "id": "nl:decl:sha256:f8897b816874d12b04622c43595653579cbb1bab6f6f92b46c78dc1ac42ba67f",
+  "signature": {
+    "alg": "Ed25519",
+    "value": "RI_sSTeZF80FzUzYrsABLaEvDoyKOx4LokAQA_dzfV_-yfU0eXwZTLDBkLshDdcn5vqqxYizaqIXrkoUOzxkDw"
+  }
+}
