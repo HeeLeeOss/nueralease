@@ -25,5 +25,9 @@
   "verifiedNeed": false,
   "provenance": "generated",
   "outputLicense": "Unlicense",
-  "lifecycle": "human"
+  "lifecycle": "human",
+  "after": [
+    "nueralease-guide-007",
+    "nueralease-publish-011"
+  ]
 }

@@ -26,5 +26,8 @@
   "verifiedNeed": false,
   "provenance": "generated",
   "outputLicense": "Unlicense",
-  "lifecycle": "human"
+  "lifecycle": "human",
+  "after": [
+    "nueralease-seed-006"
+  ]
 }
