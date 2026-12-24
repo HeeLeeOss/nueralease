@@ -6,19 +6,19 @@ Generated from this repository's task files and the deed receipts on the host th
 
 | State | Tasks |
 | --- | --- |
-| open | 10 |
+| open | 9 |
 | in progress | 0 |
 | review | 0 |
-| done | 2 |
+| done | 3 |
 | delivered | 0 |
 
 This project is done when: The specification, schemas, registry and site are published at the project's public address, and a party outside the project has published a declaration using the contribution guide alone.
 
-receipts: 5 on this host
+receipts: 6 on this host
 
 ## Blockers
 
-- nueralease-trades-003: held
+none
 
 ## Milestones
 
@@ -30,9 +30,10 @@ receipts: 5 on this host
 
 ## Last sync
 
-2026-12-24T14:21:16Z (UTC), by hee-lee-oss complete
+2026-12-24T15:42:17Z (UTC), by hee-lee-oss complete
 
 ## Links
 
 - nueralease-checker-002: PR https://github.com/HeeLeeOss/nueralease/pull/4
 - nueralease-spec-001: PR https://github.com/HeeLeeOss/nueralease/pull/1
+- nueralease-trades-003: PR https://github.com/HeeLeeOss/nueralease/pull/5

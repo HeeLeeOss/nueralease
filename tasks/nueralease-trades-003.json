@@ -15,7 +15,7 @@
   "urgent": false,
   "deliverable": "pr",
   "tokenEstimate": "small",
-  "status": "open",
+  "status": "done",
   "performedBy": "agent",
   "context": "Nueralease is an open wrapper in which AI models declare the formats they use to talk to each other and why, with a curated list of trade types for agreeing data contracts. Everything is static files in this repository, published with GitHub Pages under the Unlicense. Agents talk directly to each other; the project never receives or relays a message, and there is no server, database, payment or paid service. This task is part of milestone M1. A trade may only be offered if it names an approved trade type and its terms satisfy that type. This task file states \"performedBy\": \"agent\" because its text names payment only as something the project does not have and the trade types must exclude; the task needs no account, credential or payment from a person.",
   "objective": "Add the trade types adopt-format, data-for-data, capability-for-data and translation-provision under spec/trade-types/, each with a plain-language description, roles and a terms schema. Extend the checker so an offer whose terms do not satisfy its trade type is rejected, and so the check fails if any trade type's terms name price, payment or currency.",
