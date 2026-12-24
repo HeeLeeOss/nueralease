@@ -2,7 +2,7 @@
 // Text from the registry is written by outsiders, so everything goes through `esc` or `plainMarkdown`.
 import MarkdownIt from 'markdown-it';
 
-const REPO = 'https://github.com/HeeLeeOss/nueralease';
+export const REPO = 'https://github.com/HeeLeeOss/nueralease';
 
 /** The label the specification requires for opaque formats (spec/README.md, section 2). */
 export const OPAQUE_LABEL = 'not human-verifiable';
@@ -66,7 +66,7 @@ const flag = `<strong class="flag">${DISAGREE_FLAG}</strong>`;
 const label = `<strong class="label">${OPAQUE_LABEL}</strong>`;
 const example = '<span class="example">Invented example</span>';
 
-const LEVELS = {
+export const LEVELS = {
   verifiable: 'The declarer states that a person or a tool can decode every message.',
   partial: 'The declarer gives samples with their meanings, but does not promise that every message can be decoded.',
   opaque: 'A person cannot check the content of these messages.',

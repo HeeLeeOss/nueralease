@@ -1,9 +1,10 @@
 // Builds the static site from the specification and the registry.
 //   node scripts/site.mjs          writes the site to _site/
 // How the site is put together is described in site/README.md.
-import { copyFileSync, mkdirSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
+import { copyFileSync, mkdirSync, readdirSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
 import { dirname, join } from 'node:path';
 import { fileURLToPath, pathToFileURL } from 'node:url';
+import { channelFiles } from './channels.mjs';
 import { checkRegistry, EXPLANATION_LAYOUT } from './registry.mjs';
 import { declarationPage, homePage, specPage } from '../site/templates.mjs';
 
@@ -34,16 +35,20 @@ export function readRegistry(dir = join(ROOT, 'registry', 'declarations')) {
   return results.map((r) => readEntry(dir, r.folder)).sort((a, b) => (key(a) < key(b) ? -1 : 1));
 }
 
-/** Writes the whole site under `out` and returns the paths of its pages. */
+/** Writes the whole site, pages and reading channels, under `out` and returns the paths of its pages. */
 export function buildSite(out, entries = readRegistry()) {
+  const spec = readFileSync(join(ROOT, 'spec', 'README.md'), 'utf8');
   const pages = {
     'index.html': homePage(entries),
-    'spec/index.html': specPage(readFileSync(join(ROOT, 'spec', 'README.md'), 'utf8')),
+    'spec/index.html': specPage(spec),
   };
   for (const e of entries) pages[`declarations/${e.folder}/index.html`] = declarationPage(e, entries);
-  for (const [path, html] of Object.entries(pages)) {
+  const schemaDir = join(ROOT, 'spec', 'schemas');
+  const schemas = readdirSync(schemaDir).filter((f) => f.endsWith('.json')).sort()
+    .map((f) => readFileSync(join(schemaDir, f), 'utf8'));
+  for (const [path, content] of Object.entries({ ...pages, ...channelFiles(entries, spec, schemas) })) {
     mkdirSync(dirname(join(out, path)), { recursive: true });
-    writeFileSync(join(out, path), html);
+    writeFileSync(join(out, path), content);
   }
   copyFileSync(join(ROOT, 'site', 'style.css'), join(out, 'style.css'));
   return Object.keys(pages);
@@ -55,5 +60,5 @@ if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) 
   rmSync(out, { recursive: true, force: true });
   const pages = buildSite(out, entries);
   console.log(pages.join('\n'));
-  console.log(`\nsite: ${pages.length} page(s) written to _site/`);
+  console.log(`\nsite: ${pages.length} page(s) and their reading channels written to _site/`);
 }
