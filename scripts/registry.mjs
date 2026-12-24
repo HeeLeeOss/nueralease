@@ -66,10 +66,13 @@ export function namesDeclarer(author, declarer) {
   ].find((name) => typeof name === 'string' && words(name).length && inAuthor.includes(` ${words(name).join(' ')} `));
 }
 
-/** Reads the header of independent-explanation.md: `---`, `key: value` lines, `---`, then the text. */
+/** The layout of independent-explanation.md: `---`, `key: value` lines, `---`, then the text. */
+export const EXPLANATION_LAYOUT = /^\uFEFF?---\r?\n([\s\S]*?)\r?\n---(?:\r?\n|$)([\s\S]*)$/;
+
+/** Checks independent-explanation.md and returns its author. */
 function parseExplanation(text, problems) {
   const name = 'independent-explanation.md';
-  const match = /^\uFEFF?---\r?\n([\s\S]*?)\r?\n---(?:\r?\n|$)([\s\S]*)$/.exec(text);
+  const match = EXPLANATION_LAYOUT.exec(text);
   if (!match) {
     problems.push(`${name} must start with a header between two "---" lines that names the author`);
     return undefined;

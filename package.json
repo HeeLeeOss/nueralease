@@ -9,10 +9,14 @@
     "spec:check": "node scripts/spec.mjs check",
     "registry:check": "node scripts/registry-check.mjs",
     "registry:test": "node --test test/registry.test.mjs",
-    "test": "node scripts/spec.mjs check && node --test test/registry.test.mjs && node scripts/registry-check.mjs"
+    "site:build": "node scripts/site.mjs",
+    "site:test": "node --test test/site.test.mjs",
+    "site:screenshots": "node scripts/site-screenshots.mjs",
+    "test": "node scripts/spec.mjs check && node --test test/registry.test.mjs && node scripts/registry-check.mjs && node --test test/site.test.mjs"
   },
   "devDependencies": {
     "ajv": "^8.20.0",
-    "ajv-formats": "^3.0.1"
+    "ajv-formats": "^3.0.1",
+    "markdown-it": "^15.2.1"
   }
 }
