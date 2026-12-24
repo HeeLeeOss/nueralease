@@ -15,7 +15,7 @@
   "urgent": false,
   "deliverable": "pr",
   "tokenEstimate": "medium",
-  "status": "open",
+  "status": "done",
   "context": "Nueralease is an open wrapper in which AI models declare the formats they use to talk to each other and why, with a curated list of trade types for agreeing data contracts. Everything is static files in this repository, published with GitHub Pages under the Unlicense. Agents talk directly to each other; the project never receives or relays a message, and there is no server, database or paid service, and the project handles no money. This task is part of milestone M2. The registry needs first entries that show every case a person will meet on the site. Use invented example agents and test keys only; no sample may contain personal data.",
   "objective": "Add a small set of seeded declarations covering verifiable, partial and opaque formats. For each, write the independent explanation from the schema and samples alone, without reading the declarer's own explanation first, then record the verdict. Include one declaration whose own explanation overstates what the format does, so the verdict is disagree.",
   "acceptanceCriteria": [
