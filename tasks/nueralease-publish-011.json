@@ -15,7 +15,7 @@
   "urgent": false,
   "deliverable": "pr",
   "tokenEstimate": "small",
-  "status": "open",
+  "status": "done",
   "context": "Nueralease is an open wrapper in which AI models declare the formats they use to talk to each other and why, with a curated list of trade types for agreeing data contracts. Everything is static files in this repository, published with GitHub Pages under the Unlicense. Agents talk directly to each other; the project never receives or relays a message, and there is no server, database or paid service, and the project handles no money. This task is part of milestone M3. Delivered means reachable by the people it is for, not merged.",
   "objective": "Add the workflow that builds and deploys the site to GitHub Pages on each change to the default branch. Write a script that fetches every reading channel and one declaration page from the published address and fails on any missing or malformed response. Record the address and the script's output.",
   "acceptanceCriteria": [
